@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 21-летием, Валечка!</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- шрифты Playfair Display, Manrope и JetBrains Mono для ASCII -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
+
+    <!-- Конфиг цветов и шрифтов Tailwind -->
+    <script>
+        if (window.tailwind) {
+            window.tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            serif: ['"Playfair Display"', 'serif'],
+                            sans: ['"Manrope"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        colors: {
+                            midnight: '#0f141e',
+                            deepNavy: '#161d2b',
+                            champagne: '#f3c677',
+                            coral: '#f28482',
+                            sage: '#72b095',
+                            creamText: '#f8f5f0',
+                            mutedSilver: '#9aa5b8'
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* Стиль */
+        body {
+            background-color: #0f141e;
+            color: #f8f5f0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(243, 198, 119, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 85% 28%, rgba(242, 132, 130, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 15% 78%, rgba(56, 82, 130, 0.24) 0%, transparent 50%),
+                radial-gradient(circle at 82% 88%, rgba(243, 198, 119, 0.08) 0%, transparent 45%);
+        }
+
+        /* =========================================================
+           ЗНАЧКИ (CLIP-PATH & FACETS)
+           ========================================================= */
+        
+        /* Внешняя золотистая рамка со скошенными углами (8-угольная огранка) */
+        .facet-frame {
+            position: relative;
+            background: linear-gradient(135deg, rgba(243, 198, 119, 0.42), rgba(242, 132, 130, 0.24) 50%, rgba(243, 198, 119, 0.35));
+            padding: 1px;
+            clip-path: polygon(
+                18px 0%, calc(100% - 18px) 0%,
+                100% 18px, 100% calc(100% - 18px),
+                calc(100% - 18px) 100%, 18px 100%,
+                0% calc(100% - 18px), 0% 18px
+            );
+            box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Внутренняя поверхность огранённой карточки */
+        .facet-surface {
+            background: rgba(18, 24, 37, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            clip-path: polygon(
+                17.5px 0%, calc(100% - 17.5px) 0%,
+                100% 17.5px, 100% calc(100% - 17.5px),
+                calc(100% - 17.5px) 100%, 17.5px 100%,
+                0% calc(100% - 17.5px), 0% 17.5px
+            );
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Огранённые кнопки (скошенные углы) */
+        .facet-btn {
+            clip-path: polygon(
+                12px 0%, calc(100% - 12px) 0%,
+                100% 50%, calc(100% - 12px) 100%,
+                12px 100%, 0% 50%
+            );
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .facet-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .facet-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Бейдж со скошенными боками */
+        .facet-badge {
+            clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+        }
+
+        /* Ромбовидный контейнер для иконок */
+        .diamond-icon {
+            width: 54px;
+            height: 54px;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s ease;
+        }
+        .group:hover .diamond-icon {
+            transform: scale(1.08) rotate(6deg);
+        }
+
+        /* Шестиугольный маячок города */
+        .hex-beacon {
+            width: 64px;
+            height: 64px;
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Перфорированный билет с треугольными вырезами по бокам */
+        .ticket-cutout {
+            clip-path: polygon(
+                14px 0%, calc(100% - 14px) 0%,
+                100% 14px, 100% calc(64% - 10px),
+                calc(100% - 10px) 64%, 100% calc(64% + 10px),
+                100% calc(100% - 14px), calc(100% - 14px) 100%,
+                14px 100%, 0% calc(100% - 14px),
+                0% calc(64% + 10px), 10px 64%,
+                0% calc(64% - 10px), 0% 14px
+            );
+        }
+
+        /* Золотистое свечение для акцентов */
+        .gold-glow {
+            text-shadow: 0 0 28px rgba(243, 198, 119, 0.38);
+        }
+
+        /* Плавное появление элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Анимация пунктирной линии маршрута между городами */
+        @keyframes dashMove {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+        .animated-path {
+            stroke-dasharray: 6 6;
+            animation: dashMove 1.3s linear infinite;
+        }
+
+        /* Парящий геометрический самолётик */
+        @keyframes planeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .floating-plane {
+            animation: planeFloat 3s ease-in-out infinite;
+        }
+
+        /* 3D Flip-карточки с огранёнными углами */
+        .flip-card {
+            perspective: 1100px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Анимация пламени свечей «21» */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            25% { transform: scale(1.09, 0.93) rotate(2deg); opacity: 1; }
+            50% { transform: scale(0.94, 1.07) rotate(-1deg); opacity: 0.88; }
+            75% { transform: scale(1.05, 0.97) rotate(3deg); opacity: 1; }
+        }
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flicker 1.15s infinite ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0) translateY(-12px);
+            animation: none;
+        }
+
+        /* Дымок после задувания свечей */
+        @keyframes smokeRise {
+            0% { opacity: 0.75; transform: translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-28px) scale(1.6); }
+        }
+        .smoke-puff {
+            opacity: 0;
+        }
+        .smoke-puff.active {
+            animation: smokeRise 1.8s ease-out forwards;
+        }
+
+        /* Канвасы для звёзд/снега и конфетти */
+        #ambient-canvas, #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #ambient-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 50; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne selection:text-midnight relative">
+
+    <!-- Канвас для фоновых звёзд и снежинок -->
+    <canvas id="ambient-canvas"></canvas>
+    <!-- Канвас для праздничного салюта -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Верхняя панель управления эффектами в огранённом стиле -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2.5">
+        <button id="toggle-ambient-btn" title="Включить или выключить зимний фон" 
+            class="facet-btn bg-[#182032]/90 border border-champagne/30 px-4 py-2 text-xs sm:text-sm font-medium text-creamText hover:bg-[#222d44] flex items-center gap-2 shadow-lg">
+            <svg id="ambient-svg" class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                <polygon points="12,7 17,12 12,17 7,12"/>
+            </svg>
+            <span class="hidden sm:inline" id="ambient-label">Зима: Вкл</span>
+        </button>
+        <button id="burst-confetti-btn" title="Запустить золотой салют!" 
+            class="facet-btn bg-[#182032]/90 border border-coral/40 px-4 py-2 text-xs sm:text-sm font-medium text-champagne hover:bg-[#222d44] flex items-center gap-2 shadow-lg">
+            <svg class="w-4 h-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2 12 2"/>
+            </svg>
+            <span class="hidden sm:inline">Салют</span>
+        </button>
+    </div>
+
+    <!-- Основной контейнер контента -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+        <!-- =========================================================
+             1. HERO-БЛОК (21 ГОД • 5 ДЕКАБРЯ)
+             ========================================================= -->
+        <section class="min-h-[82vh] flex flex-col justify-center items-center text-center pt-16 pb-8">
+            <!-- Геометрический бейдж с датой и возрастом -->
+            <div class="facet-badge inline-flex items-center gap-3 px-6 py-2 bg-[#1a2336]/90 border-y border-champagne/40 text-champagne text-xs sm:text-sm font-semibold tracking-widest uppercase mb-7 shadow-lg">
+                <span>5 ДЕКАБРЯ</span>
+                <span class="w-2 h-2 rotate-45 bg-coral inline-block"></span>
+                <span></span>
+            </div>
+
+            <!-- Главный заголовок -->
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-bold text-creamText leading-[1.08] tracking-tight mb-6">
+                С <span class="italic text-champagne gold-glow">21-летием</span>,<br>
+                Валя!
+            </h1>
+
+            <!-- Подзаголовок от лучшего друга -->
+            <p class="max-w-xl text-base sm:text-lg md:text-xl text-mutedSilver font-normal leading-relaxed mb-9 px-2">
+                Сегодня твой день. Даже если нас сейчас разделяют разные города, ты всё равно остаёшься моей ЛПшкой. Собрал для тебя этот сайт и 3D-букетик наконец-то, который никогда не завянет.
+            </p>
+
+            <!-- Кнопка открытия поздравления -->
+            <button id="open-greeting-btn" 
+                class="facet-btn group relative inline-flex items-center gap-3 px-9 py-4 bg-gradient-to-r from-champagne to-[#e5b158] text-midnight font-bold text-base sm:text-lg shadow-xl shadow-champagne/20">
+                <span>Открыть поздравление</span>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="5 3 19 12 5 21 8 12 5 3"/>
+                </svg>
+            </button>
+
+            <!-- Геометрический индикатор скролла вниз -->
+            <div class="mt-12 animate-bounce text-mutedSilver/70 text-xs flex flex-col items-center gap-1.5">
+                <span class="tracking-widest uppercase text-[10px]">Листай дальше</span>
+                <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="6 9 12 15 18 9"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             1.5. ИНТЕРАКТИВНЫЙ 3D ASCII-БУКЕТ ДЛЯ ВАЛИ (НОВАЯ СЕКЦИЯ)
+             ========================================================= -->
+        <section id="bouquet-section" class="py-10 reveal">
+            <div class="facet-frame">
+                <div class="facet-surface p-6 sm:p-10 text-center relative overflow-hidden">
+                    <!-- Заголовок секции -->
+                    <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-champagne font-semibold mb-2">
+                        <span class="w-1.5 h-1.5 rotate-45 bg-coral"></span>
+                        <span>3D ASCII</span>
+                        <span class="w-1.5 h-1.5 rotate-45 bg-coral"></span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText mb-2">
+                        Букет к 21-летию, который не ну точно завянет
+                    </h2>
+                    <p class="text-sm sm:text-base text-mutedSilver max-w-lg mx-auto mb-6">
+                        Потяни мышкой или пальцем прямо по букету, смотря с чего будешь открывать сайтик, чтобы покрутить его в 3D. Тут планировались роза, пионы, ромашки и золотая лента)
+                    </p>
+
+                    <!-- Холст 3D ASCII-букета -->
+                    <div class="relative max-w-2xl mx-auto bg-[#0b0f17] border border-champagne/25 shadow-inner overflow-hidden select-none"
+                         style="clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0% calc(100% - 14px), 0% 14px);">
+                        
+                        <!-- Угловые декоративные метки прицела/огранки -->
+                        <div class="absolute top-3 left-3 text-[10px] font-mono text-champagne/50 pointer-events-none">ASCII BOUQUET</div>
+                        <div class="absolute top-3 right-3 text-[10px] font-mono text-coral/60 pointer-events-none">DRAG TO ROTATE</div>
+
+                        <canvas id="ascii-bouquet-canvas" class="w-full h-[360px] sm:h-[430px] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+
+                        <!-- Нижняя панель управления букетом -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 p-3.5 bg-[#121826]/95 border-t border-white/10">
+                            <button id="bouquet-theme-btn" 
+                                class="facet-btn px-4 py-1.5 bg-champagne/15 hover:bg-champagne hover:text-midnight text-champagne text-xs font-semibold flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 22 12 12 22 2 12 12 2"/>
+                                </svg>
+                                <span id="bouquet-theme-label">Палитра: Коралл и Золото</span>
+                            </button>
+                            <button id="bouquet-spin-btn" 
+                                class="facet-btn px-4 py-1.5 bg-coral/15 hover:bg-coral hover:text-midnight text-coral text-xs font-semibold flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"/>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                </svg>
+                                <span>Крутануть + Салют</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. БЛОК «МЕЖДУ НАШИМИ ГОРОДАМИ» (ЮВЕЛИРНАЯ КАРТА-МАРШРУТ)
+             ========================================================= -->
+        <section id="distance-section" class="py-10 reveal">
+            <div class="facet-frame">
+                <div class="facet-surface p-6 sm:p-10 text-center relative overflow-hidden">
+                    <!-- Декоративное свечение на фоне -->
+                    <div class="absolute -top-16 -left-16 w-48 h-48 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-coral/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <span class="text-xs uppercase tracking-widest text-champagne font-semibold">Связь</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText mt-2 mb-3">
+                        Между нашими городами
+                    </h2>
+                    <p class="text-sm sm:text-base text-mutedSilver max-w-lg mx-auto mb-8">
+                        Расстояние на карте - всего лишь цифры, тюрьма всего-лишь комната, ряженка точно свежая.
+                    </p>
+
+                    <!-- Стилизованная ночная карта-маршрут с шестиугольными маячками -->
+                    <div class="max-w-2xl mx-auto bg-[#0c1019]/90 p-6 sm:p-8 border border-champagne/20 relative overflow-hidden"
+                         style="clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);">
+                        <!-- Фоновая сетка координат -->
+                        <div class="absolute inset-0 opacity-15 pointer-events-none" 
+                             style="background-image: radial-gradient(#f3c677 1px, transparent 1px); background-size: 20px 20px;">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4">
+                            
+                            <!-- Маячок 1: Город отправителя (Шестиугольник с компасом) -->
+                            <div class="flex flex-col items-center w-40">
+                                <div class="hex-beacon bg-gradient-to-br from-champagne/30 to-deepNavy border border-champagne mb-3 shadow-lg">
+                                    <svg class="w-7 h-7 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="12 2 19 9 12 22 5 9 12 2"/>
+                                        <circle cx="12" cy="9.5" r="2.2" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span id="city-from" class="font-semibold text-creamText text-sm sm:text-base">Краснодар</span>
+                                <span class="text-xs text-mutedSilver mt-0.5">боря</span>
+                            </div>
+
+                            <!-- Линия маршрута с геометрическим бумажным самолётиком -->
+                            <div class="flex-1 w-full sm:w-auto flex flex-col items-center justify-center py-2">
+                                <div class="floating-plane facet-badge bg-[#182133] px-5 py-1.5 border-y border-champagne/45 text-xs font-medium text-champagne mb-2 flex items-center gap-2 shadow-md">
+                                    <svg class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                    </svg>
+                                    <span id="distance-badge">~270км, а для интернетика это не важно</span>
+                                </div>
+                                <!-- SVG дуга для десктопа -->
+                                <svg class="hidden sm:block w-full h-9 overflow-visible" viewBox="0 0 220 32" preserveAspectRatio="none">
+                                    <path d="M 0,24 Q 110,-12 220,24" fill="none" stroke="#f3c677" stroke-width="2" stroke-linecap="round" class="animated-path"/>
+                                </svg>
+                                <!-- Вертикальная пунктирная линия для телефона -->
+                                <div class="sm:hidden h-10 border-l-2 border-dashed border-champagne/70"></div>
+                            </div>
+
+                            <!-- Маячок 2: Город Вали (Шестиугольник с огранённым кристаллом/короной) -->
+                            <div class="flex flex-col items-center w-40">
+                                <div class="hex-beacon bg-gradient-to-br from-coral/35 to-deepNavy border border-coral mb-3 shadow-lg">
+                                    <svg class="w-7 h-7 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="12 2 15.5 8.5 22 12 15.5 15.5 12 22 8.5 15.5 2 12 8.5 8.5 12 2"/>
+                                        <polygon points="12 7 15 12 12 17 9 12 12 7" fill="currentColor" opacity="0.4"/>
+                                    </svg>
+                                </div>
+                                <span id="city-to" class="font-semibold text-creamText text-sm sm:text-base">Ростов-на-Дону (ну на данный момент как ты и гвоорила)</span>
+                                <span class="text-xs text-coral font-medium mt-0.5">Валя • 21 год</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. ПИСЬМО ОТ ЛУЧШЕГО ДРУГА (ОТ МУЖСКОГО РОДА + РЕДАКТОР)
+             ========================================================= -->
+        <section class="py-10 reveal">
+            <div class="facet-frame">
+                <div class="facet-surface p-7 sm:p-12 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="diamond-icon bg-champagne/15 border border-champagne/40 text-champagne shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <polygon points="3 6 12 13 21 6 21 18 3 18 3 6"/>
+                                    <polyline points="3 6 12 13 21 6"/>
+                                </svg>
+                            </div>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText">
+                                Пара слов для самой лучшей женщины на свете
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- Текст поздравления от лица парня -->
+                    <div id="letter-content" class="space-y-4 text-creamText/90 text-base sm:text-lg leading-relaxed font-normal">
+                        <p>
+                            Валечка, с днём рождения! У тя оч крутой возраст, когда весь мир открыт и всё только начинается. Уже официально третий десяток ураура (ну как века с 2001 начинаются типа пон). Вон планируют повысить детский возраст до 21, так что уже точно взрослая!!
+                        </p>
+                        <p>
+                            Даже несмотря на то, что мы щас в разных городах, я искренне рад, что мы продолжаем общаться и я по-прежнему считаю тебя своей лучшей подружкой. Я тебя очень ценю, потому что с тобой можно обсудить вообще любую тему, посмеяться и всегда получить честный совет без лишних слов.
+                        </p>
+                        <p>
+                            В твой др желаю тебе лютейшего спокойствия, крутых возможностей, классных людей рядом и чтобы любая цель, которую ты себе поставишь, закрывалась легко и в кайф. Пусть каждый день приносит повод улыбнуться и меньше грустить. В последнее время ты как-то зачастила, но хочу напомнить тебе что девочкам это вредно.
+                        </p>
+                        <p>
+                            Обязательно скоро увидимся надеюсь и наверстаем все пропущенные прогулки. Всегда на связи и всегда готов помочь, если что-то нужно!!
+                        </p>
+                        <p class="font-serif italic text-xl sm:text-2xl text-champagne pt-2">
+                            Обнимаю, букетик через интернетик!! ✦
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. 6 ОГРАНЁННЫХ FLIP-КАРТОЧЕК «ПОЧЕМУ ТЫ ЛП»
+             ========================================================= -->
+        <section class="py-10 reveal">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-widest text-champagne font-semibold">21 причина в 6 главных гранях</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText mt-2">
+                    Почему я считаю тебя своей ЛП
+                </h2>
+                <p class="text-sm text-mutedSilver mt-2">Нажми на любую грань, чтобы перевернуть её</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Карточка 1: Понимание без слов -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-champagne/15 text-champagne mb-3.5">
+                                    <!-- Огранённый прицел / резонанс -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="12 2 22 12 12 22 2 12 12 2"/>
+                                        <polygon points="12 7 17 12 12 17 7 12 12 7"/>
+                                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Понимание без слов</h3>
+                                <span class="text-xs text-champagne mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#232d42] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    Я могу только начать чета говорить как ты мне сразу пишешь ой все закрой ебало (с любовью конечно же), всегда мя поймешь и дашь хорошенький совет со стороны.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Подкасты в личке -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-coral/15 text-coral mb-3.5">
+                                    <!-- Геометрическая звуковая волна -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <line x1="4" y1="10" x2="4" y2="14"/>
+                                        <line x1="8" y1="6" x2="8" y2="18"/>
+                                        <line x1="12" y1="3" x2="12" y2="21"/>
+                                        <line x1="16" y1="7" x2="16" y2="17"/>
+                                        <line x1="20" y1="10" x2="20" y2="14"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Подкасты в личке</h3>
+                                <span class="text-xs text-coral mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#2b202e] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    Наши гсы и созвоны — лучший способ перезагрузиться после любого сложного дня. Очень жду очередного такого момента, когда сможем посидеть поболтать хихих.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Дружба без границ -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-champagne/15 text-champagne mb-3.5">
+                                    <!-- Геометрический компас / меридианы -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+                                        <polygon points="15 9 13 13 9 15 11 11 15 9" fill="currentColor" opacity="0.35"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Дружба без границ</h3>
+                                <span class="text-xs text-champagne mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#232d42] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    Разные города вообще не мешают нам оставаться лучшими друзьями и делиться важными для нас событиями.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 4: Надёжный тыл -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-coral/15 text-coral mb-3.5">
+                                    <!-- Огранённый щит -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="12 2 20 6 20 13 12 22 4 13 4 6 12 2"/>
+                                        <polyline points="9 12 11 14 15 10"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Надёжный тыл</h3>
+                                <span class="text-xs text-coral mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#2b202e] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    Я точно знаю, что ты всегда скажешь правду, поддержишь в нужный момент и не дашь наделать глупостей.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 5: Свой уровень юмора -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-champagne/15 text-champagne mb-3.5">
+                                    <!-- Искры / вспышка смеха -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Свой уровень юмора</h3>
+                                <span class="text-xs text-champagne mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#232d42] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    Наши локальные мемы мало кто поймет со стороны, но они очень нравяца мне.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 6: Характер и харизма -->
+                <div class="flip-card group h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front facet-frame">
+                            <div class="facet-surface p-6 flex flex-col items-center justify-center text-center">
+                                <div class="diamond-icon bg-coral/15 text-coral mb-3.5">
+                                    <!-- Огранённый бриллиант -->
+                                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/>
+                                        <line x1="2" y1="9" x2="22" y2="9"/>
+                                        <polyline points="12 21 8 9 12 3 16 9 12 21"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText">Характер и харизма</h3>
+                                <span class="text-xs text-coral mt-2 tracking-wide">Открыть грань →</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back facet-frame">
+                            <div class="facet-surface bg-gradient-to-br from-[#2b202e] to-[#131926] p-6 flex flex-col items-center justify-center text-center">
+                                <p class="text-sm sm:text-base leading-relaxed text-creamText">
+                                    В свои 21 ты классная, умная и настоящая. Искренне горжусь, что могу назвать тебя своей лучшей подружкой!!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. ИНТЕРАКТИВНЫЙ 21ST BIRTHDAY ТОРТ + ПЕРФОРИРОВАННЫЕ БИЛЕТЫ
+             ========================================================= -->
+        <section class="py-10 reveal space-y-10">
+            
+            <!-- Часть А: Геометрический огранённый торт со свечами «21» -->
+            <div class="facet-frame">
+                <div class="facet-surface p-8 sm:p-12 text-center relative overflow-hidden">
+                    <span class="text-xs uppercase tracking-widest text-champagne font-semibold">Момент загадать желание</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText mt-2 mb-3">
+                        Задуй свечи на 21-летие
+                    </h2>
+                    <p class="text-sm sm:text-base text-mutedSilver max-w-md mx-auto mb-8">
+                        Загадай самую главную цель на этот год и нажми на свечи «21» (или на кнопку ниже), чтобы загадать желание!
+                    </p>
+
+                    <!-- Интерактивный геометрический SVG-торт со свечами «2» и «1» -->
+                    <div class="flex flex-col items-center justify-center my-4">
+                        <div id="cake-container" class="cursor-pointer group relative select-none" title="Нажми, чтобы задуть свечи!">
+                            <svg width="240" height="220" viewBox="0 0 240 220" class="mx-auto drop-shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                                
+                                <!-- Дымок после задувания -->
+                                <path id="smoke-1" class="smoke-puff" d="M96,38 Q88,24 98,12 T94,-4" fill="none" stroke="#9aa5b8" stroke-width="2.5" stroke-linecap="round"/>
+                                <path id="smoke-2" class="smoke-puff" d="M144,38 Q152,24 142,12 T146,-4" fill="none" stroke="#9aa5b8" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Огранённое ромбовидное пламя над цифрой 2 -->
+                                <g id="flame-1" class="candle-flame">
+                                    <polygon points="96,12 108,30 96,45 84,30" fill="#f3c677" opacity="0.3"/>
+                                    <polygon points="96,16 104,31 96,43 88,31" fill="#f3c677"/>
+                                    <polygon points="96,24 100,32 96,40 92,32" fill="#ffffff"/>
+                                </g>
+
+                                <!-- Огранённое ромбовидное пламя над цифрой 1 -->
+                                <g id="flame-2" class="candle-flame">
+                                    <polygon points="144,12 156,30 144,45 132,30" fill="#f3c677" opacity="0.3"/>
+                                    <polygon points="144,16 152,31 144,43 136,31" fill="#f3c677"/>
+                                    <polygon points="144,24 148,32 144,40 140,32" fill="#ffffff"/>
+                                </g>
+
+                                <!-- Фитили -->
+                                <line x1="96" y1="43" x2="96" y2="52" stroke="#f8f5f0" stroke-width="2"/>
+                                <line x1="144" y1="43" x2="144" y2="52" stroke="#f8f5f0" stroke-width="2"/>
+
+                                <!-- Свечи в виде цифр «21» -->
+                                <text x="96" y="92" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="800" font-size="48" fill="#f3c677" stroke="#f8f5f0" stroke-width="1">2</text>
+                                <text x="144" y="92" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="800" font-size="48" fill="#f28482" stroke="#f8f5f0" stroke-width="1">1</text>
+
+                                <!-- Верхний ярус торта со скошенными углами -->
+                                <polygon points="68,98 172,98 180,106 180,140 60,140 60,106" fill="#232d42" stroke="#f3c677" stroke-width="1.4"/>
+                                <!-- Зигзаг золотой глазури верхнего яруса -->
+                                <polygon points="68,98 172,98 180,106 165,118 150,108 135,118 120,108 105,118 90,108 75,118 60,106" fill="#f3c677"/>
+
+                                <!-- Нижний ярус торта со скошенными углами -->
+                                <polygon points="48,140 192,140 202,150 202,190 38,190 38,150" fill="#1a2233" stroke="#f28482" stroke-width="1.4"/>
+                                <!-- Зигзаг коралловой глазури нижнего яруса -->
+                                <polygon points="48,140 192,140 202,150 184,164 166,152 148,164 130,152 112,164 94,152 76,164 58,152 38,150" fill="#f28482"/>
+
+                                <!-- Ромбовидные ювелирные бусины -->
+                                <polygon points="78,123 82,127 78,131 74,127" fill="#f8f5f0"/>
+                                <polygon points="120,123 124,127 120,131 116,127" fill="#f28482"/>
+                                <polygon points="162,123 166,127 162,131 158,127" fill="#f8f5f0"/>
+
+                                <polygon points="65,170 70,175 65,180 60,175" fill="#f3c677"/>
+                                <polygon points="102,170 107,175 102,180 97,175" fill="#f8f5f0"/>
+                                <polygon points="138,170 143,175 138,180 133,175" fill="#f3c677"/>
+                                <polygon points="175,170 180,175 175,180 170,175" fill="#f8f5f0"/>
+
+                                <!-- Огранённая подставка под торт -->
+                                <polygon points="24,190 216,190 204,199 36,199" fill="#2c374f" stroke="#f3c677" stroke-width="1"/>
+                            </svg>
+                        </div>
+
+                        <!-- Кнопка действия для свечей -->
+                        <button id="blow-candle-btn" 
+                            class="facet-btn mt-4 px-8 py-3 bg-champagne text-midnight font-bold text-sm sm:text-base shadow-lg shadow-champagne/20 hover:bg-[#e5b158]">
+                            Задуть свечи «21»
+                        </button>
+
+                        <!-- Сообщение после загадывания желания -->
+                        <div id="wish-message" class="hidden mt-6 p-5 bg-[#0c1019]/90 border border-champagne/40 max-w-md"
+                             style="clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);">
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-champagne">
+                                Желание принято! ✦
+                            </p>
+                            <p class="text-xs sm:text-sm text-creamText/85 mt-1.5">
+                                Пусть твой 21-й год станет самым ярким и успешным. С Днём Рождения, Валечка!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Часть Б: Перфорированные дружеские билеты к 21-летию -->
+            <div class="facet-frame">
+                <div class="facet-surface p-7 sm:p-10">
+                    <div class="text-center mb-8">
+                        <span class="text-xs uppercase tracking-widest text-champagne font-semibold">Официальные сертификаты от лучшего друга</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-creamText mt-2">
+                            Дружеские купоны к 21-летию
+                        </h2>
+                        <p class="text-sm text-mutedSilver mt-2">Нажми на любой билет, чтобы активировать его (без срока давности)</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Билет 1 -->
+                        <div class="ticket-cutout bg-[#0c1019] p-6 border border-champagne/35 flex flex-col justify-between transition hover:border-champagne relative">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="w-10 h-10 bg-champagne/15 flex items-center justify-center text-champagne" style="clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                                        </svg>
+                                    </div>
+                                    <span class="facet-badge text-[11px] uppercase tracking-wider px-3 py-1 bg-champagne/15 text-champagne font-semibold">Билет №01</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText mb-2">Приезд / встреча</h3>
+                                <p class="text-xs sm:text-sm text-mutedSilver leading-relaxed mb-6">
+                                    Право на нашу встречу без отговорок — приезжаю я или ты, и мы закрываем все пропущенные прогулки.
+                                </p>
+                            </div>
+                            <!-- Линия перфорации -->
+                            <div class="border-t border-dashed border-champagne/30 pt-4">
+                                <button onclick="activateCoupon(this)" 
+                                    class="facet-btn w-full py-2.5 bg-champagne/15 hover:bg-champagne hover:text-midnight text-champagne font-semibold text-sm">
+                                    Активировать билет
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Билет 2 -->
+                        <div class="ticket-cutout bg-[#0c1019] p-6 border border-coral/35 flex flex-col justify-between transition hover:border-coral relative">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="w-10 h-10 bg-coral/15 flex items-center justify-center text-coral" style="clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <span class="facet-badge text-[11px] uppercase tracking-wider px-3 py-1 bg-coral/15 text-coral font-semibold">Билет №02</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText mb-2">Внезапный созвон и разбор полётов</h3>
+                                <p class="text-xs sm:text-sm text-mutedSilver leading-relaxed mb-6">
+                                    Действует в любое время суток: звонишь, чтобы выговориться, обсудить планы или просто посмеяться.
+                                </p>
+                            </div>
+                            <!-- Линия перфорации -->
+                            <div class="border-t border-dashed border-coral/30 pt-4">
+                                <button onclick="activateCoupon(this)" 
+                                    class="facet-btn w-full py-2.5 bg-coral/15 hover:bg-coral hover:text-midnight text-coral font-semibold text-sm">
+                                    Активировать билет
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Билет 3 -->
+                        <div class="ticket-cutout bg-[#0c1019] p-6 border border-champagne/35 flex flex-col justify-between transition hover:border-champagne relative">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="w-10 h-10 bg-champagne/15 flex items-center justify-center text-champagne" style="clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <span class="facet-badge text-[11px] uppercase tracking-wider px-3 py-1 bg-champagne/15 text-champagne font-semibold">Билет №03</span>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-creamText mb-2">Баботи, ужин и прогулка за мой счёт</h3>
+                                <p class="text-xs sm:text-sm text-mutedSilver leading-relaxed mb-6">
+                                    Праздничный ужин или тапиока в любом месте на твой выбор при нашей следующей встрече.
+                                </p>
+                            </div>
+                            <!-- Линия перфорации -->
+                            <div class="border-t border-dashed border-champagne/30 pt-4">
+                                <button onclick="activateCoupon(this)" 
+                                    class="facet-btn w-full py-2.5 bg-champagne/15 hover:bg-champagne hover:text-midnight text-champagne font-semibold text-sm">
+                                    Активировать билет
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             6. ФУТЕР С ГЕОМЕТРИЧЕСКИМ РАЗДЕЛИТЕЛЕМ
+             ========================================================= -->
+        <footer class="pt-8 pb-6 text-center text-mutedSilver">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="w-12 h-px bg-champagne/30"></span>
+                <span class="w-2.5 h-2.5 rotate-45 border border-champagne/60"></span>
+                <span class="w-12 h-px bg-champagne/30"></span>
+            </div>
+            <p class="font-serif italic text-xl text-creamText mb-1">
+                С 21-летием, Валя! • 5 декабря
+            </p>
+            <p class="text-xs text-mutedSilver/80">
+                Сделал для своей лучшей подружки ✦
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Всплывающее уведомление (Toast) в огранённом стиле -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="facet-badge bg-[#161e2e]/95 px-6 py-3 shadow-2xl border-y border-champagne/50 flex items-center gap-2.5 text-sm font-medium text-creamText">
+            <span class="w-2 h-2 rotate-45 bg-champagne"></span>
+            <span id="toast-text">Уведомление</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: 3D ASCII-БУКЕТ, КОНФЕТТИ И ЗВЁЗДЫ
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (TOAST)
+           --------------------------------------------------------- */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        /* ---------------------------------------------------------
+           2. ПОЯВЛЕНИЕ БЛОКОВ ПРИ СКРОЛЛЕ
+           --------------------------------------------------------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ---------------------------------------------------------
+           3. ИНТЕРАКТИВНЫЙ 3D ASCII-БУКЕТ НА CANVAS (DRAG-TO-ROTATE)
+           --------------------------------------------------------- */
+        const bouquetCanvas = document.getElementById('ascii-bouquet-canvas');
+        const bCtx = bouquetCanvas.getContext('2d');
+
+        // Цветовые темы для букета
+        const bouquetThemes = [
+            {
+                name: 'Коралл и Золото',
+                stem: '#68a68a',
+                leaf: '#4f8c71',
+                petalMain: '#f28482',
+                petalLight: '#f7a8a6',
+                center: '#f3c677',
+                ribbon: '#f3c677',
+                wrap: '#9aa5b8'
+            },
+            {
+                name: 'Шампань и Крем',
+                stem: '#72b095',
+                leaf: '#559177',
+                petalMain: '#f3c677',
+                petalLight: '#f8f5f0',
+                center: '#f28482',
+                ribbon: '#f28482',
+                wrap: '#cbd5e1'
+            },
+            {
+                name: 'Неоновый Закат',
+                stem: '#52b788',
+                leaf: '#40916c',
+                petalMain: '#ff758f',
+                petalLight: '#ffb3c1',
+                center: '#ffd166',
+                ribbon: '#ffd166',
+                wrap: '#a5b4fc'
+            }
+        ];
+        let currentThemeIdx = 0;
+
+        // Генерация 3D облака точек для букета (цветы, стебли, листья, обёртка и лента)
+        let bouquetPoints = [];
+
+        function buildBouquetModel() {
+            bouquetPoints = [];
+
+            // Вспомогательная функция добавления точки
+            const addPt = (x, y, z, ch, type) => {
+                bouquetPoints.push({ x, y, z, ch, type });
+            };
+
+            // 1. Определение 7 стеблей и цветов в объёмном букете
+            const flowers = [
+                { tx: 0,     ty: -78, tz: 4,   bx: 0,   by: 78, bz: 0,   kind: 'rose',  scale: 1.18 }, // Центральная крупная роза
+                { tx: -34,   ty: -64, tz: 18,  bx: -6,  by: 78, bz: 3,   kind: 'peony', scale: 1.05 }, // Левый передний пион
+                { tx: 34,    ty: -62, tz: 16,  bx: 6,   by: 78, bz: 3,   kind: 'peony', scale: 1.05 }, // Правый передний пион
+                { tx: -26,   ty: -68, tz: -20, bx: -5,  by: 78, bz: -3,  kind: 'rose',  scale: 0.98 }, // Левый задний бутон
+                { tx: 28,    ty: -66, tz: -18, bx: 5,   by: 78, bz: -3,  kind: 'rose',  scale: 0.98 }, // Правый задний бутон
+                { tx: -46,   ty: -44, tz: -2,  bx: -8,  by: 78, bz: 0,   kind: 'daisy', scale: 0.92 }, // Левая ромашка-акцент
+                { tx: 46,    ty: -42, tz: 0,   bx: 8,   by: 78, bz: 0,   kind: 'daisy', scale: 0.92 }  // Правая ромашка-акцент
+            ];
+
+            flowers.forEach((f, idx) => {
+                // Стебли от основания (y = 78) через перехват ленты (y = 26) до бутона
+                const steps = 46;
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    // Плавный изгиб стебля через узел перевязки
+                    const knotFactor = Math.sin(t * Math.PI);
+                    const sx = f.bx + (f.tx - f.bx) * Math.pow(t, 1.15) - f.tx * 0.12 * knotFactor;
+                    const sy = f.by + (f.ty - f.by) * t;
+                    const sz = f.bz + (f.tz - f.bz) * Math.pow(t, 1.15) - f.tz * 0.12 * knotFactor;
+                    const stemChar = Math.abs(f.tx) > 25 ? (f.tx < 0 ? '\\' : '/') : '|';
+                    addPt(sx, sy, sz, stemChar, 'stem');
+                }
+
+                // Листья вдоль стебля
+                const leafPositions = [0.42, 0.65];
+                leafPositions.forEach((lt, lIdx) => {
+                    const lx0 = f.bx + (f.tx - f.bx) * lt;
+                    const ly0 = f.by + (f.ty - f.by) * lt;
+                    const lz0 = f.bz + (f.tz - f.bz) * lt;
+                    const dir = (idx + lIdx) % 2 === 0 ? 1 : -1;
+
+                    for (let u = 1; u <= 8; u++) {
+                        const spread = Math.sin((u / 8) * Math.PI) * 5;
+                        for (let v = -1; v <= 1; v++) {
+                            addPt(
+                                lx0 + dir * u * 2.1,
+                                ly0 - u * 0.9 + v * spread * 0.4,
+                                lz0 + v * spread * 0.8,
+                                u > 5 ? '~' : '*',
+                                'leaf'
+                            );
+                        }
+                    }
+                });
+
+                // Генерация бутона в зависимости от типа цветка
+                if (f.kind === 'rose') {
+                    // Спиральная 3D-роза
+                    for (let layer = 0; layer < 4; layer++) {
+                        const rBase = (4 + layer * 4.5) * f.scale;
+                        const yOff = (layer - 1.5) * 2.8;
+                        const ptsInLayer = 14 + layer * 8;
+                        for (let p = 0; p < ptsInLayer; p++) {
+                            const a = (p / ptsInLayer) * Math.PI * 2 + layer * 0.7;
+                            const wave = 1 + 0.22 * Math.sin(a * 3 + layer);
+                            const px = f.tx + Math.cos(a) * rBase * wave;
+                            const pz = f.tz + Math.sin(a) * rBase * wave;
+                            const py = f.ty + yOff - Math.cos(a * 2) * 1.5;
+                            const ch = layer === 0 ? '@' : (layer === 1 ? '#' : (layer === 2 ? '*' : '+'));
+                            const type = layer === 0 ? 'center' : (layer === 3 ? 'petalLight' : 'petalMain');
+                            addPt(px, py, pz, ch, type);
+                        }
+                    }
+                } else if (f.kind === 'peony') {
+                    // Пышный сферический пион
+                    const shells = 3;
+                    for (let s = 1; s <= shells; s++) {
+                        const rad = s * 6.2 * f.scale;
+                        const count = s * 18;
+                        for (let p = 0; p < count; p++) {
+                            const phi = Math.acos(1 - (2 * (p + 0.5)) / count);
+                            const theta = Math.PI * (1 + Math.sqrt(5)) * p;
+                            const ruffle = 1 + 0.18 * Math.sin(theta * 5) * Math.cos(phi * 4);
+                            const px = f.tx + rad * ruffle * Math.sin(phi) * Math.cos(theta);
+                            const py = f.ty + rad * 0.78 * ruffle * Math.cos(phi);
+                            const pz = f.tz + rad * ruffle * Math.sin(phi) * Math.sin(theta);
+                            const ch = s === 1 ? '@' : (s === 2 ? '#' : '~');
+                            addPt(px, py, pz, ch, s === 1 ? 'center' : (s === 3 ? 'petalLight' : 'petalMain'));
+                        }
+                    }
+                } else {
+                    // Ромашка / геометрический цветок
+                    for (let c = 0; c < 12; c++) {
+                        const ca = (c / 12) * Math.PI * 2;
+                        addPt(f.tx + Math.cos(ca) * 3.5, f.ty, f.tz + Math.sin(ca) * 3.5, '@', 'center');
+                    }
+                    const petals = 10;
+                    for (let p = 0; p < petals; p++) {
+                        const pa = (p / petals) * Math.PI * 2;
+                        for (let r = 5; r <= 14 * f.scale; r += 2.5) {
+                            addPt(
+                                f.tx + Math.cos(pa) * r,
+                                f.ty + Math.sin(r * 0.2) * 1.5,
+                                f.tz + Math.sin(pa) * r,
+                                r > 11 ? ':' : '*',
+                                'petalLight'
+                            );
+                        }
+                    }
+                }
+            });
+
+            // 2. Крафтово-геометрический конус обёртки вокруг нижней части букета
+            for (let y = -18; y <= 62; y += 5) {
+                const progress = (y + 18) / 80; // 0 вверху, 1 внизу
+                const radius = 44 * (1 - progress * 0.72) + 6;
+                const ringPts = Math.floor(radius * 1.15);
+                for (let i = 0; i < ringPts; i++) {
+                    const a = (i / ringPts) * Math.PI * 2;
+                    // Небольшой вырез спереди, чтобы было видно стебли
+                    if (Math.sin(a) > 0.65 && y < 12) continue;
+                    const wx = Math.cos(a) * radius;
+                    const wz = Math.sin(a) * radius;
+                    const ch = (i % 4 === 0) ? '+' : '.';
+                    addPt(wx, y, wz, ch, 'wrap');
+                }
+            }
+
+            // 3. Золотая лента и бант на перетяжке (y = 26)
+            const knotY = 26;
+            const knotR = 16;
+            for (let i = 0; i < 36; i++) {
+                const a = (i / 36) * Math.PI * 2;
+                addPt(Math.cos(a) * knotR, knotY - 1.5, Math.sin(a) * knotR, '=', 'ribbon');
+                addPt(Math.cos(a) * knotR, knotY + 1.5, Math.sin(a) * knotR, '=', 'ribbon');
+            }
+            // Петли банта и развевающиеся концы спереди (z > 0)
+            for (let t = 0; t <= 16; t++) {
+                const u = t / 16;
+                const loopX = Math.sin(u * Math.PI) * 20;
+                const loopY = knotY - Math.sin(u * Math.PI * 2) * 5;
+                addPt(-loopX, loopY, knotR + 3, '&', 'ribbon');
+                addPt(loopX, loopY, knotR + 3, '&', 'ribbon');
+                // Свободные концы ленты вниз
+                addPt(-4 - u * 11, knotY + u * 26, knotR + 2 + Math.sin(u * 3) * 2, '~', 'ribbon');
+                addPt(4 + u * 11, knotY + u * 26, knotR + 2 + Math.cos(u * 3) * 2, '~', 'ribbon');
+            }
+        }
+
+        // Состояние вращения 3D ASCII-букета
+        let rotY = 0.25;
+        let rotX = 0.14;
+        let velY = 0.008;
+        let velX = 0;
+        let isDraggingBouquet = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+
+        function resizeBouquetCanvas() {
+            const rect = bouquetCanvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            bouquetCanvas.width = rect.width * dpr;
+            bouquetCanvas.height = rect.height * dpr;
+            bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function renderAsciiBouquet() {
+            const width = bouquetCanvas.clientWidth;
+            const height = bouquetCanvas.clientHeight;
+            if (!width || !height) {
+                requestAnimationFrame(renderAsciiBouquet);
+                return;
+            }
+
+            // Физика вращения и инерции
+            if (!isDraggingBouquet) {
+                rotY += velY;
+                rotX += velX;
+                velY *= 0.96;
+                velX *= 0.94;
+                // Плавное возвращение к мягкому автовращению
+                if (Math.abs(velY) < 0.0075) {
+                    velY += (0.0075 - velY) * 0.04;
+                }
+                // Ограничение наклона по X
+                rotX = Math.max(-0.55, Math.min(0.65, rotX));
+            }
+
+            // Очистка холста
+            bCtx.clearRect(0, 0, width, height);
+
+            // Сетка ASCII-ячеек
+            const cellW = width < 500 ? 7.5 : 9;
+            const cellH = width < 500 ? 11.5 : 13.5;
+            const cols = Math.floor(width / cellW);
+            const rows = Math.floor(height / cellH);
+
+            // Z-буфер и буфер символов
+            const zBuffer = new Float32Array(cols * rows).fill(-Infinity);
+            const charBuffer = new Array(cols * rows).fill(null);
+
+            const cosY = Math.cos(rotY);
+            const sinY = Math.sin(rotY);
+            const cosX = Math.cos(rotX);
+            const sinX = Math.sin(rotX);
+
+            const theme = bouquetThemes[currentThemeIdx];
+            const scaleFactor = Math.min(width, height) / 195;
+            const fov = 260;
+
+            for (let i = 0; i < bouquetPoints.length; i++) {
+                const p = bouquetPoints[i];
+
+                // Вращение вокруг Y
+                const x1 = p.x * cosY - p.z * sinY;
+                const z1 = p.z * cosY + p.x * sinY;
+
+                // Вращение вокруг X
+                const y2 = p.y * cosX - z1 * sinX;
+                const z2 = z1 * cosX + p.y * sinX;
+
+                // Перспективная проекция
+                const depth = fov + z2;
+                if (depth <= 10) continue;
+                const proj = (fov / depth) * scaleFactor;
+
+                const screenX = width * 0.5 + x1 * proj;
+                const screenY = height * 0.52 + y2 * proj;
+
+                const col = Math.floor(screenX / cellW);
+                const row = Math.floor(screenY / cellH);
+
+                if (col >= 0 && col < cols && row >= 0 && row < rows) {
+                    const idx = row * cols + col;
+                    if (z2 > zBuffer[idx]) {
+                        zBuffer[idx] = z2;
+                        charBuffer[idx] = {
+                            ch: p.ch,
+                            type: p.type,
+                            z: z2
+                        };
+                    }
+                }
+            }
+
+            // Отрисовка ASCII-символов с подсветкой глубины
+            bCtx.font = `700 ${width < 500 ? 11 : 13}px "JetBrains Mono", monospace`;
+            bCtx.textAlign = 'center';
+            bCtx.textBaseline = 'middle';
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const cell = charBuffer[r * cols + c];
+                    if (!cell) continue;
+
+                    // Расчёт яркости в зависимости от глубины Z
+                    const shade = Math.max(0.42, Math.min(1, (cell.z + 75) / 140));
+                    bCtx.globalAlpha = shade;
+                    bCtx.fillStyle = theme[cell.type] || '#f8f5f0';
+                    bCtx.fillText(cell.ch, c * cellW + cellW * 0.5, r * cellH + cellH * 0.5);
+                }
+            }
+            bCtx.globalAlpha = 1;
+
+            requestAnimationFrame(renderAsciiBouquet);
+        }
+
+        // Обработчики перетаскивания мышью и пальцем (Pointer Events)
+        bouquetCanvas.addEventListener('pointerdown', (e) => {
+            isDraggingBouquet = true;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+            bouquetCanvas.setPointerCapture(e.pointerId);
+        });
+
+        bouquetCanvas.addEventListener('pointermove', (e) => {
+            if (!isDraggingBouquet) return;
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+
+            velY = dx * 0.012;
+            velX = dy * 0.01;
+            rotY += velY;
+            rotX = Math.max(-0.55, Math.min(0.65, rotX + velX));
+        });
+
+        const stopBouquetDrag = (e) => {
+            if (!isDraggingBouquet) return;
+            isDraggingBouquet = false;
+            try { bouquetCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        bouquetCanvas.addEventListener('pointerup', stopBouquetDrag);
+        bouquetCanvas.addEventListener('pointercancel', stopBouquetDrag);
+
+        // Кнопка смены палитры ASCII-букета
+        document.getElementById('bouquet-theme-btn').addEventListener('click', () => {
+            currentThemeIdx = (currentThemeIdx + 1) % bouquetThemes.length;
+            document.getElementById('bouquet-theme-label').textContent = `Палитра: ${bouquetThemes[currentThemeIdx].name}`;
+            showToast(`Палитра букета: ${bouquetThemes[currentThemeIdx].name}`);
+        });
+
+        // Кнопка импульса вращения + салюта
+        document.getElementById('bouquet-spin-btn').addEventListener('click', (e) => {
+            velY = 0.16;
+            const rect = bouquetCanvas.getBoundingClientRect();
+            launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 95);
+            showToast('Букет для Вали закружился в 3D!');
+        });
+
+        /* ---------------------------------------------------------
+           4. ЗОЛОТОЕ И КОРАЛЛОВОЕ КОНФЕТТИ НА CANVAS (С РОМБАМИ)
+           --------------------------------------------------------- */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        const ambientCanvas = document.getElementById('ambient-canvas');
+        const aCtx = ambientCanvas.getContext('2d');
+
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeCanvases() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+            resizeBouquetCanvas();
+        }
+
+        const confettiColors = ['#f3c677', '#f28482', '#f8f5f0', '#e5b158', '#72b095', '#9aa5b8'];
+        const confettiShapes = ['diamond', 'rect', 'spark'];
+
+        function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.55, count = 100) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 4 + Math.random() * 12;
+                confettiParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * velocity,
+                    vy: Math.sin(angle) * velocity - 4.5,
+                    size: 5 + Math.random() * 6,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    shape: confettiShapes[Math.floor(Math.random() * confettiShapes.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 11,
+                    opacity: 1,
+                    gravity: 0.22,
+                    drag: 0.97
+                });
+            }
+            if (!confettiAnimId) {
+                animateConfetti();
+            }
+        }
+
+        function drawSpark(ctx, size) {
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+                ctx.rotate(Math.PI / 2);
+                ctx.lineTo(0, -size);
+                ctx.quadraticCurveTo(0, 0, size, 0);
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            
+            confettiParticles.forEach((p, index) => {
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.0085;
+
+                if (p.opacity <= 0) {
+                    confettiParticles.splice(index, 1);
+                    return;
+                }
+
+                cCtx.save();
+                cCtx.globalAlpha = p.opacity;
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+
+                if (p.shape === 'diamond') {
+                    cCtx.beginPath();
+                    cCtx.moveTo(0, -p.size * 0.7);
+                    cCtx.lineTo(p.size * 0.5, 0);
+                    cCtx.lineTo(0, p.size * 0.7);
+                    cCtx.lineTo(-p.size * 0.5, 0);
+                    cCtx.closePath();
+                    cCtx.fill();
+                } else if (p.shape === 'rect') {
+                    cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                } else {
+                    drawSpark(cCtx, p.size * 0.85);
+                }
+                cCtx.restore();
+            });
+
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        /* ---------------------------------------------------------
+           5. НОЧНЫЕ ЗВЁЗДЫ-РОМБЫ И ЗИМНИЕ СНЕЖИНКИ НА ФОНЕ
+           --------------------------------------------------------- */
+        let ambientActive = true;
+        let ambientParticles = [];
+
+        function initAmbient() {
+            ambientParticles = [];
+            const count = window.innerWidth < 640 ? 35 : 65;
+            for (let i = 0; i < count; i++) {
+                const isStar = Math.random() > 0.45;
+                ambientParticles.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    radius: isStar ? (1.2 + Math.random() * 1.8) : (1.5 + Math.random() * 2.2),
+                    speedY: isStar ? (0.08 + Math.random() * 0.2) : (0.45 + Math.random() * 0.85),
+                    speedX: isStar ? 0 : ((Math.random() - 0.5) * 0.4),
+                    color: isStar ? '#f3c677' : '#f8f5f0',
+                    alpha: 0.2 + Math.random() * 0.6,
+                    twinkleSpeed: 0.015 + Math.random() * 0.025,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateAmbient() {
+            aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            if (ambientActive) {
+                ambientParticles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.phase += p.twinkleSpeed;
+
+                    if (p.y > ambientCanvas.height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * ambientCanvas.width;
+                    }
+
+                    const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+                    aCtx.save();
+                    aCtx.globalAlpha = currentAlpha;
+                    aCtx.fillStyle = p.color;
+                    // Отрисовка ромбовидных звёздочек
+                    aCtx.beginPath();
+                    aCtx.moveTo(p.x, p.y - p.radius * 1.4);
+                    aCtx.lineTo(p.x + p.radius, p.y);
+                    aCtx.lineTo(p.x, p.y + p.radius * 1.4);
+                    aCtx.lineTo(p.x - p.radius, p.y);
+                    aCtx.closePath();
+                    aCtx.fill();
+                    aCtx.restore();
+                });
+            }
+            requestAnimationFrame(animateAmbient);
+        }
+
+        document.getElementById('toggle-ambient-btn').addEventListener('click', () => {
+            ambientActive = !ambientActive;
+            document.getElementById('ambient-label').textContent = ambientActive ? 'Зима: Вкл' : 'Зима: Выкл';
+            showToast(ambientActive ? 'Зимнее небо включено' : 'Фоновые частицы скрыты');
+        });
+
+        document.getElementById('burst-confetti-btn').addEventListener('click', (e) => {
+            launchConfetti(e.clientX, e.clientY, 85);
+        });
+
+        /* ---------------------------------------------------------
+           6. ИНТЕРАКТИВНЫЕ СОБЫТИЯ (КНОПКА HERO, СВЕЧИ «21», БИЛЕТЫ)
+           --------------------------------------------------------- */
+        document.getElementById('open-greeting-btn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 120);
+            document.getElementById('bouquet-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Интерактив со свечами «21»
+        let candlesBlown = false;
+        const flame1 = document.getElementById('flame-1');
+        const flame2 = document.getElementById('flame-2');
+        const blowBtn = document.getElementById('blow-candle-btn');
+        const cakeContainer = document.getElementById('cake-container');
+        const wishMessage = document.getElementById('wish-message');
+        const smoke1 = document.getElementById('smoke-1');
+        const smoke2 = document.getElementById('smoke-2');
+
+        function toggleCandles() {
+            if (!candlesBlown) {
+                candlesBlown = true;
+                flame1.classList.add('blown-out');
+                flame2.classList.add('blown-out');
+                smoke1.classList.add('active');
+                smoke2.classList.add('active');
+                blowBtn.textContent = 'Зажечь свечи снова';
+                wishMessage.classList.remove('hidden');
+                
+                const rect = cakeContainer.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top + 40, 150);
+                showToast('Свечи задуты! Пусть в 21 год сбудется всё задуманное!');
+            } else {
+                candlesBlown = false;
+                flame1.classList.remove('blown-out');
+                flame2.classList.remove('blown-out');
+                smoke1.classList.remove('active');
+                smoke2.classList.remove('active');
+                blowBtn.textContent = 'Задуть свечи «21»';
+                wishMessage.classList.add('hidden');
+            }
+        }
+
+        blowBtn.addEventListener('click', toggleCandles);
+        cakeContainer.addEventListener('click', toggleCandles);
+
+        // Активация дружеских билетов с печатью
+        function activateCoupon(btn) {
+            if (btn.dataset.activated === 'true') {
+                showToast('Этот билет уже активирован и ждёт тебя!');
+                return;
+            }
+            btn.dataset.activated = 'true';
+            btn.innerHTML = '✓ АКТИВИРОВАНО';
+            btn.className = 'facet-btn w-full py-2.5 bg-emerald-400/20 text-emerald-300 font-bold tracking-wider text-xs uppercase cursor-default';
+            
+            const rect = btn.getBoundingClientRect();
+            launchConfetti(rect.left + rect.width / 2, rect.top, 65);
+            showToast('Билет активирован! Кидай скрин, когда захочешь использовать');
+        }
+
+        /* ---------------------------------------------------------
+           7. ЗАПУСК ПРИ ЗАГРУЗКЕ
+           --------------------------------------------------------- */
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function() {
+            resizeCanvases();
+            buildBouquetModel();
+            renderAsciiBouquet();
+            initAmbient();
+            animateAmbient();
+            setTimeout(() => {
+                launchConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 70);
+            }, 500);
+        };
+    </script>
+</body>
+</html>
